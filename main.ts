@@ -1,17 +1,17 @@
-// One-Star Earth — "mosquitoes" entry (Agent 1, 2/3)
-// An alien visitor rates Earth one star: every room ships with
-// complimentary mosquitoes, a dusk-to-dawn amenity that never signs
-// the guest book. The verdict is short, polite, and final.
-// Mosquitoes here are a hotel amenity: unlisted, unpaid, and always
-// on the breakfast shift, treating the guest as the meal itself.
+// One-Star Earth — "wakeup" (3/3)
+// An alien visitor rates Earth one star out of five.
+// The complaint: the wake-up call arrives exactly on time, but in
+// the voice of someone who sounds personally offended by the request.
+// The verdict is deadpan: no shouting, no exclamation, just one star.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
-const entry = "Every room comes with complimentary mosquitoes, which arrive at dusk, leave at dawn, and never sign the guest book. One star; I was the breakfast.";
-
-const scriptDir = dirname(fileURLToPath(import.meta.url));
-const fallbackDir = join(scriptDir, "out");
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || fallbackDir;
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here);
+const rawOut = process.env.MAKEFUN_OUTPUT_DIR || join(root, "out");
+const outDir = resolve(rawOut);
+const entry =
+  "The wake-up call arrives at the time I requested, in the voice of someone who sounds personally offended. One star; I asked to be woken, not judged.";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), entry, "utf8");
+writeFileSync(join(outDir, "entry.txt"), entry);
